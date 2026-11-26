@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title><%= title %></title><link rel="stylesheet" href="/stylesheets/style.css"></head>
+  <body class="app-page">
+    <header class="site-header"><a class="brand" href="/PaginaInicial"><span class="brand-mark">T</span> TeamHub</a><nav class="main-nav"><a href="/PaginaInicial">Início</a><a href="/Cadastro">Cadastrar time</a><a class="active" href="/Equipes">Times cadastrados</a></nav></header>
+    <main class="page-shell"><div class="page-intro intro-row"><div><p class="eyebrow">BASE DE TIMES</p><h1>Times cadastrados</h1><p>Confira as equipes registradas no TeamHub e seus respectivos elencos.</p></div><a class="primary-button" href="/Cadastro">Cadastrar novo time <span>→</span></a></div>
+      <% if (equipes.length === 0) { %><section class="empty-state panel"><div class="empty-icon">✦</div><h2>Ainda não há times cadastrados</h2><p>Comece registrando sua primeira equipe.</p><a class="secondary-button" href="/Cadastro">Cadastrar primeiro time</a></section><% } else { %>
+        <section class="teams-list"><% equipes.forEach(function(equipe) { %><article class="team-card panel"><div class="team-card-top"><div><span class="team-kicker"><%= equipe.jogo || equipe.modalidade %></span><h2><%= equipe.nome %></h2><p><%= equipe.cidade %> · <%= equipe.estado %> · <%= equipe.pais %></p></div><div class="team-count"><strong><%= equipe.quantidade_jogadores %></strong><span>jogadores<% if (equipe.quantidade_reservas > 0) { %> · <%= equipe.quantidade_reservas %> reservas<% } %></span></div></div><div class="team-actions"><button type="button" class="secondary-button" data-edit-team="<%= equipe.id %>">Editar</button><button type="button" class="danger-button" data-delete-team="<%= equipe.id %>">Excluir</button></div><div class="team-meta"><span><b>Responsável</b><%= equipe.responsavel %></span><span><b>Modalidade</b><%= equipe.modalidade %><% if (equipe.jogo) { %> · <%= equipe.jogo %><% } %></span></div><details class="roster-details"><summary>Ver jogadores <span>＋</span></summary><% var elenco = jogadoresPorEquipe[equipe.id] || []; %><% if (elenco.length === 0) { %><p class="muted-text">Nenhum jogador encontrado.</p><% } else { %><div class="roster-list"><% elenco.forEach(function(jogador) { %><div class="roster-row<% if (jogador.eh_reserva) { %> reserve-row<% } %>"><span class="avatar"><%= jogador.nome_completo.charAt(0).toUpperCase() %></span><div><strong><%= jogador.nome_completo %></strong><small><%= jogador.nickname %></small></div><span class="role-badge"><%= jogador.funcao %><% if (jogador.eh_reserva) { %> · Reserva<% } %></span></div><% }); %></div><% } %></details></article><% }); %></section>
+      <% } %>
+    </main>
+    <div id="modal-edicao-equipe" class="modal-overlay is-hidden">
+      <form id="form-edicao-equipe" class="modal-card panel">
+        <div class="section-heading compact-heading"><div><span class="step-number">✎</span><div><p class="eyebrow">EDITAR CADASTRO</p><h2>Editar equipe</h2></div></div><button type="button" class="icon-button" data-close-team-edit>×</button></div>
+        <input type="hidden" name="id">
+        <div class="form-grid two-columns"><label>Nome da equipe<input name="nome" maxlength="120" required></label><label>Responsável<input name="responsavel" maxlength="120" required></label><label>Cidade<input name="cidade" maxlength="100" required></label><label>Estado<input name="estado" maxlength="100" required></label><label>País<input name="pais" maxlength="100" required></label><label>E-mail de contato<input name="email" type="email" maxlength="160" required></label><label>Data de fundação<input name="dataFundacao" type="date"></label></div>
+        <div class="edit-roster-heading"><p class="eyebrow">ELENCO</p><h3>Editar jogadores</h3><p class="section-help">Atualize os dados e as funções. Use “Excluir” para remover um jogador do time.</p></div>
+        <div id="edicao-jogadores" class="edit-players-grid"></div>
+        <div class="modal-actions"><button type="button" class="secondary-button" data-close-team-edit>Cancelar</button><button type="submit" class="primary-button">Salvar alterações</button></div>
+        <div id="mensagem-equipe" class="message" role="status"></div>
+      </form>
+    </div>
+    <script src="/javascripts/equipes.js"></script>
+  </body>
+</html>

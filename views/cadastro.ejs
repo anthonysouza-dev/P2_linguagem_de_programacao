@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title><link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body class="app-page">
+    <header class="site-header"><a class="brand" href="/PaginaInicial"><span class="brand-mark">T</span> TeamHub</a><nav class="main-nav"><a href="/PaginaInicial">Início</a><a class="active" href="/Cadastro">Cadastrar time</a><a href="/Equipes">Times cadastrados</a></nav></header>
+    <main class="page-shell">
+      <div class="page-intro"><p class="eyebrow">NOVO CADASTRO</p><h1>Monte seu time</h1><p>Escolha a modalidade e preencha o elenco. O TeamHub organiza tudo para você.</p></div>
+      <div id="mensagem" class="message" role="status" aria-live="polite"></div>
+
+      <form id="form-catalogo-esporte" class="catalog-form panel is-hidden">
+        <div class="section-heading compact-heading"><div><span class="step-number">+</span><div><p class="eyebrow">NOVA MODALIDADE</p><h2>Adicionar esporte</h2></div></div><button class="icon-button" type="button" data-close="esporte">×</button></div>
+        <div class="form-grid two-columns"><label>Nome do esporte<input name="nome" maxlength="100" required placeholder="Ex.: Futebol de campo"></label><label>Jogadores necessários<input name="quantidadeJogadores" type="number" min="1" max="100" required placeholder="Ex.: 11"></label></div>
+        <div class="function-builder"><label>Funções ou posições</label><div class="inline-input"><input id="funcao-esporte" type="text" maxlength="100" placeholder="Ex.: Goleiro"><button class="secondary-button" type="button" data-add-function="esporte">Adicionar</button></div><div id="lista-funcoes-esporte" class="tag-list"></div></div>
+        <button class="primary-button small-button" type="submit">Salvar esporte</button>
+      </form>
+
+      <form id="form-catalogo-jogo" class="catalog-form panel is-hidden">
+        <div class="section-heading compact-heading"><div><span class="step-number">+</span><div><p class="eyebrow">NOVO JOGO</p><h2>Adicionar jogo</h2></div></div><button class="icon-button" type="button" data-close="jogo">×</button></div>
+        <div class="form-grid two-columns"><label>Nome do jogo<input name="nome" maxlength="100" required placeholder="Ex.: Valorant"></label><label>Jogadores necessários<input name="quantidadeJogadores" type="number" min="1" max="100" required placeholder="Ex.: 5"></label></div>
+        <div class="function-builder"><label>Funções ou posições</label><div class="inline-input"><input id="funcao-jogo" type="text" maxlength="100" placeholder="Ex.: Duelista"><button class="secondary-button" type="button" data-add-function="jogo">Adicionar</button></div><div id="lista-funcoes-jogo" class="tag-list"></div></div>
+        <button class="primary-button small-button" type="submit">Salvar jogo</button>
+      </form>
+
+      <section class="catalog-manager panel">
+        <div class="section-heading compact-heading"><div><span class="step-number">✦</span><div><p class="eyebrow">MEUS CADASTROS</p><h2>Modalidades e jogos criados por você</h2></div></div></div>
+        <p class="section-help">Os cadastros iniciais do sistema são protegidos. Aqui você pode editar ou excluir modalidades e jogos adicionados manualmente.</p>
+        <div id="modalidades-usuario-lista" class="catalog-list"><p class="muted-text">Carregando modalidades...</p></div>
+      </section>
+
+      <form id="form-equipe" class="panel">
+        <section class="form-section selection-section"><div class="section-heading"><div><span class="step-number">1</span><div><p class="eyebrow">PRIMEIRO PASSO</p><h2>Escolha a modalidade</h2></div></div></div>
+          <div class="form-grid two-columns"><label>Selecionar esporte<select id="modalidade" required><option value="">Selecione uma modalidade</option><% modalidades.forEach(function(modalidade) { %><option value="<%= modalidade.id %>" data-tipo="<%= modalidade.tipo %>" data-quantidade="<%= modalidade.quantidade_jogadores %>"><%= modalidade.nome %> · <%= modalidade.quantidade_jogadores %> jogadores</option><% }); %><option value="novo-esporte">＋ Adicionar esporte</option></select></label>
+            <label id="campo-jogo" class="is-hidden">Selecionar jogo<select id="jogo"><option value="">Selecione um jogo</option><% jogos.forEach(function(jogo) { %><option value="<%= jogo.id %>" data-quantidade="<%= jogo.quantidade_jogadores %>"><%= jogo.nome %> · <%= jogo.quantidade_jogadores %> jogadores</option><% }); %><option value="novo-jogo">＋ Adicionar jogo</option></select></label></div>
+        </section>
+        <section id="dados-equipe" class="form-section is-hidden"><div class="section-heading"><div><span class="step-number">2</span><div><p class="eyebrow">IDENTIDADE DO TIME</p><h2>Informações da equipe</h2></div></div><span id="resumo-modalidade" class="selection-pill"></span></div>
+          <div class="form-grid two-columns"><label>Nome da equipe<input name="nome" maxlength="120" required placeholder="Ex.: Aurora FC"></label><label>Responsável<input name="responsavel" maxlength="120" required placeholder="Nome do responsável"></label><label>Cidade<input name="cidade" maxlength="100" required placeholder="São Paulo"></label><label>Estado<input name="estado" maxlength="100" required placeholder="SP"></label><label>País<input name="pais" maxlength="100" required value="Brasil"></label><label>E-mail de contato<input name="email" type="email" maxlength="160" required placeholder="contato@time.com"></label><label>Data de fundação <span class="optional">opcional</span><input name="dataFundacao" type="date"></label></div>
+        </section>
+        <section id="jogadores-section" class="form-section is-hidden"><div class="section-heading"><div><span class="step-number">3</span><div><p class="eyebrow">O ELENCO</p><h2>Cadastre os jogadores</h2></div></div><span id="contador-jogadores" class="selection-pill"></span></div><p class="section-help">Cadastre os titulares exigidos pela modalidade. Se necessário, adicione jogadores reservas.</p><div id="jogadores-container" class="players-grid"></div><button class="primary-button submit-team" type="submit">Salvar time e jogadores <span>→</span></button></section>
+      </form>
+    </main>
+    <script src="/javascripts/cadastro.js"></script>
+  </body>
+</html>
